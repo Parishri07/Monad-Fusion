@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Monad Fusion Gaming Design System - Dark theme with neon accents */
+
+@layer base {
+  :root {
+    /* Gaming Background - Deep space theme */
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+
+    /* Cards - Dark with subtle glow */
+    --card: 240 8% 8%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 240 8% 8%;
+    --popover-foreground: 0 0% 95%;
+
+    /* Primary - Neon Purple */
+    --primary: 270 91% 65%;
+    --primary-foreground: 240 10% 3.9%;
+    --primary-glow: 270 100% 75%;
+
+    /* Secondary - Neon Cyan */
+    --secondary: 180 100% 50%;
+    --secondary-foreground: 240 10% 3.9%;
+    --secondary-glow: 180 100% 60%;
+
+    /* Muted - Dark gray with slight blue tint */
+    --muted: 240 6% 15%;
+    --muted-foreground: 240 5% 64.9%;
+
+    /* Accent - Electric Blue */
+    --accent: 210 100% 60%;
+    --accent-foreground: 240 10% 3.9%;
+    --accent-glow: 210 100% 70%;
+
+    /* Success - Neon Green */
+    --success: 120 100% 50%;
+    --success-foreground: 240 10% 3.9%;
+    --success-glow: 120 100% 60%;
+
+    /* Warning - Neon Orange */
+    --warning: 30 100% 60%;
+    --warning-foreground: 240 10% 3.9%;
+
+    /* Destructive - Neon Red */
+    --destructive: 0 100% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    /* Borders and inputs */
+    --border: 240 6% 20%;
+    --input: 240 6% 15%;
+    --ring: 270 91% 65%;
+
+    --radius: 0.75rem;
+
+    /* Gaming Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+    --gradient-secondary: linear-gradient(135deg, hsl(var(--secondary)), hsl(var(--secondary-glow)));
+    --gradient-accent: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--accent-glow)));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+    --gradient-card: linear-gradient(145deg, hsl(var(--card)), hsl(240 8% 12%));
+
+    /* Glowing shadows */
+    --shadow-primary: 0 0 30px hsl(var(--primary) / 0.3);
+    --shadow-secondary: 0 0 30px hsl(var(--secondary) / 0.3);
+    --shadow-accent: 0 0 30px hsl(var(--accent) / 0.3);
+    --shadow-success: 0 0 30px hsl(var(--success) / 0.3);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Enhanced dark mode - Already beautiful with our base theme */
+    --background: 240 10% 2%;
+    --foreground: 0 0% 100%;
+    --card: 240 8% 6%;
+    --primary-glow: 270 100% 85%;
+    --secondary-glow: 180 100% 70%;
+    --accent-glow: 210 100% 80%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  /* Gaming animations */
+  @keyframes glow-pulse {
+    0%, 100% { box-shadow: var(--shadow-primary); }
+    50% { box-shadow: var(--shadow-primary), 0 0 50px hsl(var(--primary) / 0.5); }
+  }
+
+  @keyframes card-flip {
+    0% { transform: rotateY(0); }
+    50% { transform: rotateY(-90deg); }
+    100% { transform: rotateY(0); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  /* Gaming utility classes */
+  .glow-primary { box-shadow: var(--shadow-primary); }
+  .glow-secondary { box-shadow: var(--shadow-secondary); }
+  .glow-accent { box-shadow: var(--shadow-accent); }
+  .glow-success { box-shadow: var(--shadow-success); }
+
+  .animate-glow-pulse { animation: glow-pulse 2s ease-in-out infinite; }
+  .animate-card-flip { animation: card-flip 0.6s ease-in-out; }
+  .animate-float { animation: float 3s ease-in-out infinite; }
+
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* 3D Card flip utilities */
+  .perspective-1000 { perspective: 1000px; }
+  .transform-style-preserve-3d { transform-style: preserve-3d; }
+  .backface-hidden { backface-visibility: hidden; }
+  .rotate-y-180 { transform: rotateY(180deg); }
+}
