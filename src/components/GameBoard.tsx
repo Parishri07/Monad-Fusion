@@ -8,6 +8,7 @@ import { Play, RotateCcw, Trophy, AlertTriangle } from 'lucide-react';
 interface GameBoardProps {
   onGameComplete: (score: number, won: boolean) => void;
   isWalletConnected: boolean;
+  onGameStart?: () => void;
 }
 
 interface Card {
@@ -20,7 +21,7 @@ interface Card {
 const MOVE_LIMIT = 15;
 const TOTAL_PAIRS = 8;
 
-const GameBoard = ({ onGameComplete, isWalletConnected }: GameBoardProps) => {
+const GameBoard = ({ onGameComplete, isWalletConnected, onGameStart }: GameBoardProps) => {
   const [cards, setCards] = useState<Card[]>([]);
   const [flippedCards, setFlippedCards] = useState<number[]>([]);
   const [matchedPairs, setMatchedPairs] = useState(0);
@@ -43,6 +44,11 @@ const GameBoard = ({ onGameComplete, isWalletConnected }: GameBoardProps) => {
 
   // Initialize game
   const initializeGame = () => {
+    // Deduct 0.00005 MON when game starts
+    if (onGameStart) {
+      onGameStart();
+    }
+    
     const pairs = ['0', '1', '2', '3', '4', '5', '6', '7'];
     const gameCards = [...pairs, ...pairs]
       .sort(() => Math.random() - 0.5)
@@ -235,18 +241,20 @@ const GameBoard = ({ onGameComplete, isWalletConnected }: GameBoardProps) => {
 
       {/* Game Grid */}
       {cards.length > 0 && (
-        <div className="grid grid-cols-4 gap-4 p-6 bg-gradient-card rounded-2xl border border-primary/20">
-          {cards.map((card) => (
-            <GameCard
-              key={card.id}
-              id={card.id}
-              value={card.value}
-              isFlipped={card.isFlipped}
-              isMatched={card.isMatched}
-              onClick={handleCardClick}
-              disabled={!gameStarted || flippedCards.length >= 2 || moves >= MOVE_LIMIT}
-            />
-          ))}
+        <div className="flex justify-center">
+          <div className="grid grid-cols-4 gap-2 bg-gradient-card rounded-2xl border border-primary/20">
+            {cards.map((card) => (
+              <GameCard
+                key={card.id}
+                id={card.id}
+                value={card.value}
+                isFlipped={card.isFlipped}
+                isMatched={card.isMatched}
+                onClick={handleCardClick}
+                disabled={!gameStarted || flippedCards.length >= 2 || moves >= MOVE_LIMIT}
+              />
+            ))}
+          </div>
         </div>
       )}
 

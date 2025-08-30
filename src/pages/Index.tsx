@@ -145,6 +145,23 @@ const Index = () => {
     }
   };
 
+  const handleGameStart = () => {
+    // Deduct 0.00005 MON when game starts
+    setPlayerStats(prev => {
+      const currentBalance = parseFloat(prev.balance);
+      const newBalance = Math.max(0, currentBalance - 0.00005);
+      return {
+        ...prev,
+        balance: newBalance.toFixed(5)
+      };
+    });
+    
+    toast({
+      title: "Game Started! 🎮",
+      description: "0.00005 MON deducted for game entry",
+    });
+  };
+
   const handleGameComplete = (score: number, won: boolean) => {
     const pointsEarned = won ? score : Math.floor(score * 0.1);
     const currentTime = new Date();
@@ -318,6 +335,7 @@ const Index = () => {
             <GameBoard 
               onGameComplete={handleGameComplete}
               isWalletConnected={isWalletConnected}
+              onGameStart={handleGameStart}
             />
           </TabsContent>
 

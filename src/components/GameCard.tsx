@@ -1,6 +1,15 @@
 import { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
 
+import card1 from './images/card1.webp';
+import card2 from './images/card2.webp';
+import card3 from './images/card3.webp';
+import card4 from './images/card4.webp';
+import card5 from './images/card5.webp';
+import card6 from './images/card6.webp';
+import card7 from './images/card7.webp';
+import card8 from './images/card8.webp';
+
 interface GameCardProps {
   id: number;
   value: string;
@@ -10,7 +19,7 @@ interface GameCardProps {
   disabled: boolean;
 }
 
-const cardSymbols = ['🚀', '⚡', '💎', '🌟', '🔥', '💫', '🎯', '🎮'];
+const cardImages = [card1, card2, card3, card4, card5, card6, card7, card8];
 
 const GameCard = ({ id, value, isFlipped, isMatched, onClick, disabled }: GameCardProps) => {
   const [isAnimating, setIsAnimating] = useState(false);
@@ -26,7 +35,7 @@ const GameCard = ({ id, value, isFlipped, isMatched, onClick, disabled }: GameCa
   return (
     <div
       className={cn(
-        "relative w-20 h-20 cursor-pointer perspective-1000 transition-transform duration-200 hover:scale-105",
+        "relative w-24 h-24 cursor-pointer perspective-1000 transition-transform duration-200 hover:scale-105",
         disabled && "cursor-not-allowed opacity-50"
       )}
       onClick={() => !disabled && onClick(id)}
@@ -60,9 +69,13 @@ const GameCard = ({ id, value, isFlipped, isMatched, onClick, disabled }: GameCa
               ? "bg-gradient-to-br from-success/20 to-success/10 border-success glow-success" 
               : "bg-gradient-card border-accent/50 glow-accent"
           )}>
-            <span className="text-3xl animate-float" style={{ animationDelay: `${id * 0.1}s` }}>
-              {cardSymbols[parseInt(value)]}
-            </span>
+            <img
+              src={cardImages[parseInt(value)]}
+              alt={`Card ${value}`}
+              className="w-20 h-20 object-contain"
+              draggable={false}
+              style={{ animationDelay: `${id * 0.1}s` }}
+            />
           </div>
         </div>
       </div>
